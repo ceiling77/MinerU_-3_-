@@ -1,0 +1,27 @@
+# 模型配置
+# 竞赛平台环境变量 MODEL_ROOT 优先级最高，此处为默认值
+
+model_root: "/mnt/models"           # 平台模型挂载路径，通过 MODEL_ROOT 环境变量覆盖
+
+llm:
+  candidates:                        # 按优先级尝试，找到第一个存在的
+    - "Qwen2.5-14B-Instruct"
+    - "Qwen2.5-7B-Instruct"
+    - "Qwen2-7B-Instruct"
+  max_new_tokens: 4096
+  temperature: 0.1
+  backend: "auto"                    # auto | transformers | vllm
+
+vlm:
+  candidates:
+    - "Qwen2-VL-7B-Instruct"
+    - "InternVL2-8B"
+    - "Qwen2-VL-2B-Instruct"
+    - "InternVL2-4B"
+  max_new_tokens: 1024
+  image_max_size: 1024               # 长边最大像素，超出则缩放
+
+embed:
+  model: "bge-m3"                    # 相对于 model_root 的路径
+  batch_size: 32
+  normalize: true

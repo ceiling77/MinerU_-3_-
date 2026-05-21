@@ -1,0 +1,15 @@
+# RAG 检索配置
+
+vectordb_path: "data/vectordb"
+chunk_size: 512
+chunk_overlap: 64
+top_k: 5
+
+collections:
+  work_instruction: "work_instruction_standards"
+  risk_control: "risk_control_standards"
+
+retrieval:
+  vector_weight: 0.6      # 向量检索权重
+  bm25_weight: 0.4        # BM25 关键词权重
+  min_score: 0.3          # 最低相关度阈值

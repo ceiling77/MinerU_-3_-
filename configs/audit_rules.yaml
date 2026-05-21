@@ -1,0 +1,71 @@
+# 审核规则配置
+
+work_instruction:
+  # 必须包含的章节（关键词匹配，对照真实文档结构）
+  required_sections:
+    - "单位概况"
+    - "QHSE目标"
+    - "岗位设置"
+    - "职责"
+    - "重点业务流程"
+    - "运行管理"
+    - "安全管理"
+    - "操作"
+    - "应急处置"
+    - "风险识别"
+    - "考核"
+    - "附录"
+  # 章节编号正则
+  chapter_numbering_pattern: '^\d+(\.\d+)*[\s　]'
+  # 评分权重
+  weights:
+    structure: 0.35
+    tech_params: 0.40
+    compliance: 0.25
+  # 评级阈值
+  grade_thresholds:
+    excellent: 8.5      # 优秀：可直接批准
+    good: 7.0           # 良好：修改后批准
+    pass_: 5.0          # 一般：重大修改后批准
+    # < 5.0 → 不合格：重新编制
+
+risk_control:
+  # 对照真实"一区一案"文档结构（七章式）
+  required_sections:
+    - "高后果区基本信息"
+    - "高后果区风险分析"
+    - "风险评价"
+    - "管道本体管控措施"
+    - "外部环境风险管控"
+    - "社会依托资源"
+    - "事故状态"
+    - "前期处置"
+    - "现场图片"
+  # 必须填写的表格字段（从表格内容验证）
+  required_table_fields:
+    - "管道名称"
+    - "管道材质"
+    - "管道外径"
+    - "管道壁厚"
+    - "最小屈服强度"
+    - "风险评价时间"
+    - "主要威胁因素"
+    - "高后果区起点"
+    - "高后果区终点"
+  # 编号格式校验（如：豫ZZ-LZ线-CPY-0080-BFGDGS-ZZSYQFGS）
+  code_pattern: '[豫豬豫豫]\w+-\w+-CPY-\d+-\w+-\w+'
+  weights:
+    compliance: 0.25
+    accuracy: 0.25
+    completeness: 0.20
+    image_audit: 0.30
+  # 特殊扣分项
+  deductions:
+    no_valid_signature: -2.0
+    missing_evacuation_diagram: -1.5
+    high_risk_no_suggestion: -1.0   # 每项，最多 -3
+  # 图像审核规则
+  image_rules:
+    min_escape_routes: 2            # 逃生出口最少数量
+    require_influence_radius: true  # 必须标注影响半径
+    require_assembly_point: true    # 必须有集合点标记

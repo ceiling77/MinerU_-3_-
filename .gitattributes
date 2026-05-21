@@ -1,0 +1,15 @@
+# 统一行尾：Python/YAML/Markdown 用 LF（Linux 兼容）
+*.py    text eol=lf
+*.sh    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+
+# 二进制文件不做转换
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.docx  binary
+*.doc   binary
